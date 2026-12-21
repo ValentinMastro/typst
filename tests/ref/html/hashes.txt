@@ -84,6 +84,7 @@ c3be983a199a95106caffe0572463a58 html-style
 568cbc99dba4312ba440431d779ec70a html-style-str
 f9671e4e56820cd2f5fbd767d04eabc0 html-textarea-starting-with-newline
 9a0437e6bfcead63fe7f55125d1df400 html-typed
+6249d65e549d8eac45980ada6cf2c778 html-typed-arg-override
 58895c458693621c61d4d498ab0f8b64 html-untyped-style-content
 f7eaf53ac8ae30b69426912e83ff1b43 image-blocky-html
 59e349bb0bd41fb1a37a6d575c12b41e image-jpg-html-base64
@@ -101,6 +102,7 @@ a606359ed2edd035026fc92f0fc9fd89 issue-3973-math-equation-align
 9b9cc62e1c579a65d36cde16496ad4fb issue-4188-lr-corner-brackets
 c7fdf53834e30a25e43dd1d2e08590fe issue-4828-math-number-multi-char
 0b59c30e66c5370819c6d5d695bb835a issue-4985-up-tack-is-normal-perp-is-relation
+8f030283b94c1898932ff3820e37bd6b issue-5536-quote-inline-quotes-false
 b281c11b28f8388d85d835b994db41a5 issue-5615-outline-skip-level
 5a540cb14b36d8718bf3c787f1e17c2e issue-5615-outline-skip-multiple-levels
 325212ec038fa5008495a7ecc678cf79 issue-6090-math-overhang
@@ -112,6 +114,7 @@ b281c11b28f8388d85d835b994db41a5 issue-5615-outline-skip-level
 4202c01a65f931707295df7ab2f59a23 issue-8261-string-as-non-numeric
 b89f0209b9d6083da48fe869e3c8135d issue-8725-html-raw-multi-byte-char
 361ff3130a17184223060eb33bd175ab issue-8823-figure-alt-text
+689a1ffb001fabffde71515deaacc6bf issue-9167-operator-form-space-like-siblings
 58214d2c1fc3a98beab9feb2ab093bfa issue-math-realize-scripting
 44fbc75996ca7154896d82a2cc32da32 link-basic
 a401e6e8dbbfb91c6fcd9f50b0812f00 link-html-frame
@@ -160,6 +163,8 @@ d17cfe6ce8f30ff1b59929679d31ed0f math-align-aligned-in-source
 411271e25af223edfcc3b76b97159190 math-align-wider-first-column
 900113e594386f7551cfd969870a6fb4 math-at-par-end
 1a5cdeaec63a7252c851b6f024cbfc50 math-at-par-start
+e78ae9fcaaaa65e2266b0693881c87f3 math-atop
+2cf8796f4de63bc025b424655e7dd910 math-atop-delim
 b7d6ba97dcafabe29173da826e25ec0c math-attach-default-placement
 23e62413cab17006bc9e60f213103ecb math-attach-descender-collision
 a7b51372d828f112ff9214ebc00d824f math-attach-double-chain
@@ -483,10 +488,16 @@ ad987718b189a7a4f9de0f75c8aa9e29 par-semantic-html-parbreak
 04f74c1f6a4cd13b788d6144b31e56e4 par-semantic-html-top-level
 04f74c1f6a4cd13b788d6144b31e56e4 par-semantic-html-top-level-typed
 ee1af2d796df103c690536cc76abaae8 par-semantic-metadata-elements
-ad4a2b75b2ae315d25efe30c36b3abfc query-within
+6317a091392d32b1434ecf6657591989 query-within
 70fea5f21b3073a8dcb3d7537bbd50d2 quote-attribution-html
 3c61b759029c8ca2236b7e1ac3f13db7 quote-attribution-link
-e9c863ebe3c177f34b94fcae961a4d72 quote-nesting-html
+321e422e9babee2a44cf8e94f66373d6 quote-custom-smartquotes-all-auto-html
+b616ed4bb5a0113dd2bbd6a0ebac6ea0 quote-custom-smartquotes-escaping-html
+8ff67c72f40c330006e991c03b5cd98e quote-custom-smartquotes-html
+3368d8342390972828e4531c7390fd50 quote-custom-smartquotes-quotes-false-html
+41332ec0b26a5a806f2664fb90008637 quote-custom-smartquotes-text-lang-html
+1a9b411ccef9497157f35da49dffa0ce quote-nesting-custom
+9ea0376d04d5c80229af48c7d2eeee48 quote-nesting-html
 62e7284a64596eb4b4c6c2563ab84a03 quote-plato
 8498ef968b5bdbb377e37da1fa323632 raw-html
 579a4e43087174d0a68087fb296afddd raw-html-inline-spaces

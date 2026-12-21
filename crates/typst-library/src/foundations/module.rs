@@ -51,11 +51,6 @@ pub struct Module {
     /// The module's name.
     name: Option<EcoString>,
     /// The reference-counted inner fields.
-    ///
-    /// Their hash is cached and shared between all clones of the module.
-    /// Modules can be large (e.g. a whole imported file or a package) and
-    /// are hashed as part of every closure that captures them, which is
-    /// needed to memoize the calls to that closure.
     inner: Arc<LazyHash<ModuleInner>>,
 }
 
@@ -161,7 +156,7 @@ impl Module {
     /// Extract the module's content.
     pub fn content(self) -> Content {
         match Arc::try_unwrap(self.inner) {
-            Ok(repr) => repr.into_inner().content,
+            Ok(inner) => inner.into_inner().content,
             Err(arc) => arc.content.clone(),
         }
     }

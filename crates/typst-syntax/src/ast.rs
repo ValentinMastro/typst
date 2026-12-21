@@ -337,6 +337,8 @@ pub enum Expr<'a> {
     Int(Int<'a>),
     /// A floating-point number: `1.2`, `10e-4`.
     Float(Float<'a>),
+    /// A decimal number: `1.234d`.
+    Decimal(Decimal<'a>),
     /// A numeric value with a unit: `12pt`, `3cm`, `2em`, `90deg`, `50%`.
     Numeric(Numeric<'a>),
     /// A quoted string: `"..."`.
@@ -447,6 +449,7 @@ impl<'a> AstNode<'a> for Expr<'a> {
             SyntaxKind::Bool => Some(Self::Bool(Bool(node))),
             SyntaxKind::Int => Some(Self::Int(Int(node))),
             SyntaxKind::Float => Some(Self::Float(Float(node))),
+            SyntaxKind::Decimal => Some(Self::Decimal(Decimal(node))),
             SyntaxKind::Numeric => Some(Self::Numeric(Numeric(node))),
             SyntaxKind::Str => Some(Self::Str(Str(node))),
             SyntaxKind::CodeBlock => Some(Self::CodeBlock(CodeBlock(node))),
@@ -520,6 +523,7 @@ impl<'a> AstNode<'a> for Expr<'a> {
             Self::Bool(v) => v.to_untyped(),
             Self::Int(v) => v.to_untyped(),
             Self::Float(v) => v.to_untyped(),
+            Self::Decimal(v) => v.to_untyped(),
             Self::Numeric(v) => v.to_untyped(),
             Self::Str(v) => v.to_untyped(),
             Self::CodeBlock(v) => v.to_untyped(),
@@ -564,6 +568,7 @@ impl Expr<'_> {
                 | Self::Bool(_)
                 | Self::Int(_)
                 | Self::Float(_)
+                | Self::Decimal(_)
                 | Self::Numeric(_)
                 | Self::Str(_)
                 | Self::CodeBlock(_)
@@ -597,6 +602,7 @@ impl Expr<'_> {
                 | Self::Bool(_)
                 | Self::Int(_)
                 | Self::Float(_)
+                | Self::Decimal(_)
                 | Self::Numeric(_)
                 | Self::Str(_)
         )
@@ -1540,6 +1546,26 @@ impl Float<'_> {
 }
 
 node! {
+    /// A decimal number: `1.234d`
+    struct Decimal
+}
+
+impl<'a> Decimal<'a> {
+    /// Get the number as text, excluding the `d` suffix.
+    ///
+    /// Note that parsing the text as a decimal number is not guaranteed to
+    /// succeed.
+    ///
+    /// We do not include the `rust_decimal` crate in `typst_syntax` to reduce
+    /// dependencies and also to avoid confusing `typst_library::Decimal` with
+    /// `rust_decimal::Decimal`.
+    pub fn number_text(self) -> &'a str {
+        let text = self.0.leaf_text();
+        &text[..text.len() - 1]
+    }
+}
+
+node! {
     /// A numeric value with a unit: `12pt`, `3cm`, `2em`, `90deg`, `50%`.
     struct Numeric
 }
@@ -1556,18 +1582,7 @@ impl Numeric<'_> {
 
         let split = text.len() - count;
         let value = text[..split].parse().unwrap_or_default();
-        let unit = match &text[split..] {
-            "pt" => Unit::Pt,
-            "mm" => Unit::Mm,
-            "cm" => Unit::Cm,
-            "in" => Unit::In,
-            "deg" => Unit::Deg,
-            "rad" => Unit::Rad,
-            "em" => Unit::Em,
-            "fr" => Unit::Fr,
-            "%" => Unit::Percent,
-            _ => Unit::Percent,
-        };
+        let unit = text[split..].parse().unwrap_or(Unit::Percent);
 
         (value, unit)
     }
@@ -1594,6 +1609,25 @@ pub enum Unit {
     Fr,
     /// Percentage: `%`.
     Percent,
+}
+
+impl FromStr for Unit {
+    type Err = ();
+
+    fn from_str(s: &str) -> Result<Self, Self::Err> {
+        Ok(match s {
+            "pt" => Self::Pt,
+            "mm" => Self::Mm,
+            "cm" => Self::Cm,
+            "in" => Self::In,
+            "deg" => Self::Deg,
+            "rad" => Self::Rad,
+            "em" => Self::Em,
+            "fr" => Self::Fr,
+            "%" => Self::Percent,
+            _ => return Err(()),
+        })
+    }
 }
 
 node! {

@@ -469,6 +469,14 @@ impl MathProperties {
         Self::new(styles, None, span)
     }
 
+    /// Creates properties for an item that wraps the given base.
+    ///
+    /// This inherits the base's math class and whether it is spaced.
+    fn inherit(styles: StyleChain, base: &MathItem, span: Span) -> MathProperties {
+        let spaced = matches!(base, MathItem::Component(comp) if comp.props.spaced);
+        Self::new(styles, base.raw_class(), span).with_spaced(spaced)
+    }
+
     /// Returns the class, using the default normal class if None.
     pub fn class(&self) -> MathClass {
         self.class.unwrap_or(MathClass::Normal)
@@ -719,7 +727,7 @@ pub struct ScriptsItem<'a> {
 impl<'a> ScriptsItem<'a> {
     /// Creates a new scripts item.
     ///
-    /// The resulting item inherits its math class from the base.
+    /// The resulting item inherits its math class and spacedness from the base.
     pub(crate) fn create(
         base: MathItem<'a>,
         top: Option<MathItem<'a>>,
@@ -730,7 +738,7 @@ impl<'a> ScriptsItem<'a> {
         bottom_right: Option<MathItem<'a>>,
         styles: StyleChain<'a>,
     ) -> MathItem<'a> {
-        let props = MathProperties::new(styles, base.raw_class(), Span::detached());
+        let props = MathProperties::inherit(styles, &base, Span::detached());
         let kind = MathKind::Scripts(Box::new(Self {
             base,
             top,
@@ -764,7 +772,7 @@ pub struct AccentItem<'a> {
 impl<'a> AccentItem<'a> {
     /// Creates a new accent item.
     ///
-    /// The resulting item inherits its math class from the base.
+    /// The resulting item inherits its math class and spacedness from the base.
     pub(crate) fn create(
         base: MathItem<'a>,
         accent: MathItem<'a>,
@@ -773,7 +781,7 @@ impl<'a> AccentItem<'a> {
         exact_frame_width: bool,
         styles: StyleChain<'a>,
     ) -> MathItem<'a> {
-        let props = MathProperties::new(styles, base.raw_class(), Span::detached());
+        let props = MathProperties::inherit(styles, &base, Span::detached());
         let kind = MathKind::Accent(Box::new(Self {
             base,
             accent,
@@ -807,7 +815,7 @@ pub struct CancelItem<'a> {
 impl<'a> CancelItem<'a> {
     /// Creates a new cancel item.
     ///
-    /// The resulting item inherits its math class from the base.
+    /// The resulting item inherits its math class and spacedness from the base.
     pub(crate) fn create(
         base: MathItem<'a>,
         length: Rel<Abs>,
@@ -819,7 +827,7 @@ impl<'a> CancelItem<'a> {
         styles: StyleChain<'a>,
         span: Span,
     ) -> MathItem<'a> {
-        let props = MathProperties::new(styles, base.raw_class(), span);
+        let props = MathProperties::inherit(styles, &base, span);
         let kind = MathKind::Cancel(Box::new(Self {
             base,
             length,
@@ -845,14 +853,14 @@ pub struct LineItem<'a> {
 impl<'a> LineItem<'a> {
     /// Creates a new line item.
     ///
-    /// The resulting item inherits its math class from the base.
+    /// The resulting item inherits its math class and spacedness from the base.
     pub(crate) fn create(
         base: MathItem<'a>,
         position: Position,
         styles: StyleChain<'a>,
         span: Span,
     ) -> MathItem<'a> {
-        let props = MathProperties::new(styles, base.raw_class(), span);
+        let props = MathProperties::inherit(styles, &base, span);
         let kind = MathKind::Line(Box::new(Self { base, position }));
         MathComponent { kind, props, styles }.into()
     }

@@ -22,6 +22,23 @@ $[a|b], [a | b]$ \
 $a"is"b, a "is" b$ \
 $A"B"C, A "B" C$
 
+--- math-spacing-kept-spaces-wrapped paged html ---
+// Test that spaces are also kept around text with attachments or accents.
+$28 "cm"^2, 28 "cm"_2$ \
+$28 "cm"', 28 #box[cm]^2$ \
+$28 hat("cm"), 28 underbrace("cm", x)$ \
+$"cm"^2 28, "a"^2 "b"^2$ \
+// No space in the source or no text.
+$28"cm"^2, a^2 b, 2 x^2$ \
+// Class-based and explicit spacing take precedence.
+$"cm"^2 + 1, x = "cm"^2, op("ln")^2 x, 28 med "cm"^2$
+
+--- math-spacing-kept-spaces-wrapped-lines paged ---
+// Test that spaces are also kept around text with lines, which are ignored in
+// MathML export.
+$28 cancel("cm"), 28 underline("cm"), 28 overline("cm")$ \
+$28cancel("cm"), 28underline("cm"), 2 cancel(x)$
+
 --- math-spacing-predefined paged html ---
 // Test predefined spacings.
 $a thin b, a med b, a thick b, a quad b$ \

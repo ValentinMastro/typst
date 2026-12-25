@@ -1137,7 +1137,7 @@ fac65585c00db6f166fe2282caaa0e4d math-attach-default-placement
 eaff613e6494aa1a7003c68ae43c3a0b math-attach-followed-by-func-call
 c9fd34ab22c364180e4eade547f46801 math-attach-force-scripts-and-limits
 71eb0db50ab5da4221b2c7a8022e4079 math-attach-high
-07e9b0c776ced92fe590337c35068e5f math-attach-horizontal-align
+489b2a30b90d6db74217e16373767146 math-attach-horizontal-align
 5435e2ae919cd1012b799d0daf3b06b7 math-attach-integral
 f79d506932967a929fe5b35c249bcd08 math-attach-kerning
 468dd5f554bfee14b13aabe05a44f056 math-attach-kerning-mixed
@@ -1367,6 +1367,8 @@ d615360a505357090622c7eb6c8194ac math-spacing-basic
 d4a5d8cc101583975be27558c2167a29 math-spacing-decorated
 7a5cf24c1b9028e1a0f72364486d295f math-spacing-ignorant
 bf1661a14b9574260527c8fad090852e math-spacing-kept-spaces
+ec96827c272711f253ee2170392b506b math-spacing-kept-spaces-wrapped
+01df299e5e4c9680aa3d1ef8c70a5716 math-spacing-kept-spaces-wrapped-lines
 a4f3fee969ca0f0e27c6dcb7a5f6a64b math-spacing-predefined
 8a5252912c3e659ff4e15ca3f8ce7e32 math-spacing-script
 e537b7dd078a0e8606024f6b9b55497a math-spacing-set-comprehension

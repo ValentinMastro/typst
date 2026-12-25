@@ -171,7 +171,7 @@ a7b51372d828f112ff9214ebc00d824f math-attach-double-chain
 d7d158ec72cdeddf85cf190a179cdaa9 math-attach-followed-by-func-call
 d9f299b00172d6b893537078aa654142 math-attach-force-scripts-and-limits
 2cb2fdf5dbb15971abad8024e42da4bc math-attach-high
-2c3534155e78fd4d5dca757914f7aa0b math-attach-horizontal-align
+ad8c28493babf93843c2baa1aacfb9ac math-attach-horizontal-align
 1e9e2a0b3f9708a87ccc0abdfea0bd4c math-attach-integral
 c310b52e70d4affa6823a79838790a46 math-attach-kerning
 d40e0830494ae97086adde098f459932 math-attach-kerning-mixed
@@ -356,6 +356,7 @@ b6cf4d2722347e612f552567323351f5 math-root-syntax
 d4d7604e73bd76cc88013dce4e9afdce math-size-space
 4c4f7e419b84180e0ae157e70c826703 math-spacing-basic
 d9a5c0ae5eb442b41b7ed07698002c4b math-spacing-kept-spaces
+9a2d4b8d2337303215c655bbdb43a263 math-spacing-kept-spaces-wrapped
 f7cca3e66654f43d3afd02c3460bb173 math-spacing-predefined
 5c49dd261cb993372d3cc18408fbc6bd math-spacing-script
 dc6a1c6b3f44418c88104875348b88c8 math-spacing-set-comprehension
